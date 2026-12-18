@@ -1,14 +1,15 @@
 import { Controller, Post, Get, Body, UseGuards, Request } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { AuthService } from './auth.service';
+import { RegisterDto } from './dto/register.dto';
 
 @Controller('auth')
 export class AuthController {
     constructor(private readonly authService: AuthService) {}
 
-    @Post('register') // Registracija uz HTTP POST, salje se AuthService
-    register(@Body() body: { username: string; email: string; password: string }) {
-        return this.authService.registerUser(body.username, body.email, body.password);
+    @Post('register') // Dodat dto umesto body za HTTP POST register
+    register(@Body() dto: RegisterDto) {
+        return this.authService.registerUser(dto.username, dto.email, dto.password);
     }
 
     @Post('login') // Login uz HTTP POST, salje se AuthService
