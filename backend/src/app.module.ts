@@ -9,6 +9,7 @@ import { Photo } from './entities/photo.entity';
 import { Critique } from './entities/critique.entity';
 import { Challenge } from './entities/challenge.entity';
 import { Submission } from './entities/submission.entity';
+import { Vote } from './entities/vote.entity';
 
 @Module({
   imports: [
@@ -29,7 +30,7 @@ import { Submission } from './entities/submission.entity';
         synchronize: true, 
       }),
     }),
-    TypeOrmModule.forFeature([User, Photo, Critique, Challenge, Submission]),
+    TypeOrmModule.forFeature([User, Photo, Critique, Challenge, Submission, Vote]),
   ],
   controllers: [AppController],
   providers: [AppService],

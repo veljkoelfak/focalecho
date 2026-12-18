@@ -1,6 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, OneToMany } from 'typeorm';
 import { Photo } from './photo.entity';
 import { Submission } from './submission.entity';
+import { Vote } from './vote.entity';
 
 export enum UserRole {
   USER = 'USER',
@@ -36,4 +37,7 @@ export class User {
 
     @OneToMany(() => Submission, (submission) => submission.user)
     submissions: Submission[];
+
+    @OneToMany(() => Vote, (vote) => vote.user)
+    votes: Vote[];
 }

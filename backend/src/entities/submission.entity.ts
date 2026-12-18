@@ -1,7 +1,8 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn, } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn, OneToMany, } from 'typeorm';
 import { Challenge } from './challenge.entity';
 import { User } from './user.entity';
 import { Photo } from './photo.entity';
+import { Vote } from './vote.entity';
 
 export enum SubmissionStatus {
   APPROVED = 'APPROVED',
@@ -58,5 +59,8 @@ export class Submission {
 
     @Column({ name: 'photoId' })
     photoId: string;
+
+    @OneToMany(() => Vote, (vote) => vote.submission)
+    votes: Vote[];
 
 }

@@ -31,11 +31,11 @@ export class Challenge {
     @Column({ name: 'is_active', type: 'boolean', default: true })
     isActive: boolean;
 
-    @Column({ name: 'start_date', type: 'timestamp' })
-    startDate: Date;
+    @Column({ name: 'start_date', type: 'timestamp', nullable: true })
+    startDate: Date | null;
 
-    @Column({ name: 'end_date', type: 'timestamp' })
-    endDate: Date;
+    @Column({ name: 'end_date', type: 'timestamp', nullable: true })
+    endDate: Date | null;
 
     @OneToMany(() => Submission, (submission) => submission.challenge)
     submissions: Submission[];
