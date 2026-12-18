@@ -10,6 +10,7 @@ import { Critique } from './entities/critique.entity';
 import { Challenge } from './entities/challenge.entity';
 import { Submission } from './entities/submission.entity';
 import { Vote } from './entities/vote.entity';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { Vote } from './entities/vote.entity';
       }),
     }),
     TypeOrmModule.forFeature([User, Photo, Critique, Challenge, Submission, Vote]),
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -3,7 +3,7 @@ import { Submission } from './submission.entity';
 
 export enum ChallengeDifficulty {
   BEGINNER = 'BEGINNER',
-  INTERMEDIATE = 'INTERMEDIATE',
+  ADVANCED = 'ADVANCED',
   PRO = 'PRO',
 }
 
