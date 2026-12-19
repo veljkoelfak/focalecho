@@ -13,8 +13,8 @@ export class AuthController {
     }
 
     @Post('login') // Login uz HTTP POST, salje se AuthService
-    login(@Body() body: { email: string; password: string }) {
-        return this.authService.loginUser(body.email, body.password);
+    login(@Body() body: { identifier: string; password: string }) {
+        return this.authService.loginUser(body.identifier, body.password);
     }
 
     @UseGuards(AuthGuard('jwt')) // Ruta za testiranje, HTTP GET

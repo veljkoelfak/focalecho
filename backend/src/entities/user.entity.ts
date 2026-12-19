@@ -14,7 +14,7 @@ export class User {
     @PrimaryGeneratedColumn('uuid')
     id: string;
 
-    @Column({ name: 'user_name' })
+    @Column({ name: 'user_name', unique: true })
     username: string;
 
     @Column({ name: 'user_email', unique: true })
